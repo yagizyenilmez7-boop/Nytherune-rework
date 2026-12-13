@@ -730,12 +730,13 @@ dupeToolsFireX(fireXPath)
     end
 })
                                                                                                                         
-local SectionToolW = ToolsTab:CreateSection({
-    Name = "Tool Writer (doesnt support more than 10 letters)"
-})
+local SectionToolW = 
+ToolsTab:CreateSection("Tool Writer
+(doesnt support more than 10 letters)")
+
 
 ToolsTab:CreateButton({
-    local SectionToolW = ToolsTab:CreateSection("Tool Writer (doesnt support more than 10 letters)"),
+    Name = "Tool Writer",
     Callback = function()
 if getgenv()._Running then
     warn("Already running")
