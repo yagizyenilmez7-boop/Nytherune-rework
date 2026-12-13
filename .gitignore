@@ -313,12 +313,12 @@ local Window = Rayfield:CreateWindow({
 
 
 
-local Tab1 = Window:CreateTab({"Um", "cherry"})
+local Tab1 = Window:CreateTab("Um", "cherry")
 
 
-local Section = Tab1:CreateSection({"Section"})
+local Section = Tab1:CreateSection("Section")
 
-local Paragraph = Tab1:CreateParagraph({"oi", "isso e um paragrafo,,,,!!!!! a "})
+local Paragraph = Tab1:CreateParagraph({Title = "oi", "isso e um paragrafo,,,,!!!!! a "})
 
 
 -- Shutdown Servidor Section
@@ -448,8 +448,8 @@ Tab1:CreateToggle({
         end
     end
 })
-local TrollTab = Window:CreateTab({ Title = "Scripts Trolls", Icon = "rbxassetid://13364900349" })
-local Section = TrollTab:AddSection({"Skybox (pra alterar mude sua camisa!)"})
+local TrollTab = Window:CreateTab("Scripts Trolls", 13364900349)
+local Section = TrollTab:CreateSection({"Skybox (pra alterar mude sua camisa!)"})
 TrollTab:CreateButton({
    Name = "[🌫] Aplicar Skybox da sua camisa (não visual)",
    Callback = function()
@@ -535,14 +535,14 @@ end})
 
 
 
-local ToolsTab = Window:CreateTab({"Itens [ Update! ]", "backpack"})
+local ToolsTab = Window:CreateTab("Itens [ Update! ]", "backpack")
 
 
     
-local SectionDupl = ToolsTab:AddSection({
+local SectionDupl = ToolsTab:CreateSection({
     Name = "Duplicate Laptops"
 })
-ToolsTab:AddButton({
+ToolsTab:CreateButton({
     Name = "Duplicate Laptops (Required for Some Things)",
     Callback = function()
 -- Função para simular clique normal
@@ -601,9 +601,7 @@ local cleartoolremote = game:GetService("ReplicatedStorage").RE:FindFirstChild("
 local picktoolremote = game:GetService("ReplicatedStorage").RE:FindFirstChild("1Too1l")
 
 -- Seção de controle de itens
-local Section = ToolsTab:CreateSection({
-    Name = "Items Control"
-})
+local Section = ToolsTab:CreateSection("Items Control")
 
 -- Botão para limpar todas as ferramentas
 ToolsTab:CreateButton({
@@ -617,9 +615,7 @@ ToolsTab:CreateButton({
 })
 
 -- Seção para equipar itens
-Section = ToolsTab:CreateSection({
-    Name = "Equip Items"
-})
+Section = ToolsTab:CreateSection("Equip Items")
 
 -- Botão para equipar todos os itens
 ToolsTab:CreateButton({
@@ -634,9 +630,7 @@ ToolsTab:CreateButton({
 })
 
 -- Seção para Testes
-Section = ToolsTab:CreateSection({
-    Name = "Super Aura Things/Tools"
-})
+Section = ToolsTab:CreateSection("Super Aura Things/Tools")
 
 
 
@@ -741,7 +735,7 @@ local SectionToolW = ToolsTab:CreateSection({
 })
 
 ToolsTab:CreateButton({
-    Name = "Tool Writer (10 Letters)",
+    local SectionToolW = ToolsTab:CreateSection("Tool Writer (doesnt support more than 10 letters)"),
     Callback = function()
 if getgenv()._Running then
     warn("Already running")
