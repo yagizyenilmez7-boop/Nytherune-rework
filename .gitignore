@@ -6,7 +6,7 @@ local localPlayer = Players.LocalPlayer
 
 -- Usuários autorizados
 local allowedUsers = {
-	["alodozhynn"] = true,
+	["wd_Yarenkiller"] = true,
 	["n9xgh"] = true,
 	["JustWX99s"] = true,
 	["lIllIllIllIIIIllII"] = true
@@ -289,19 +289,29 @@ end
 WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
 ]]
 
-local crimsonlib =
-loadstring(game:HttpGet("https://raw.githubusercontent.com/zzsiren/Crimson/refs/heads/main/library.lua", true))()
+local Rayfield = loadstring(game:HttpGet(
+    "https://sirius.menu/rayfield"
+))()
 
-local Window = crimsonlib:MakeWindow({
-Title = "Nytherune testing ambiente seguro!",
-SubTitle = "by Wx",
-SaveFolder = "testando | crimson lib v2.lua"
+local Window = Rayfield:CreateWindow({
+    Name = "Nytherune",
+    Icon = 0,
+    LoadingTitle = "Nytherune",
+    LoadingSubtitle = "Loading...",
+    Theme = "Default",
+
+    ConfigurationSaving = {
+        Enabled = false
+    },
+
+    Discord = {
+        Enabled = false
+    },
+
+    KeySystem = false
 })
 
-Window:AddMinimizeButton({
-Button = { Image = "rbxassetid://71014873973869", BackgroundTransparency = 0 },
-Corner = { CornerRadius = UDim.new(35, 1) },
-})
+
 
 local Tab1 = Window:MakeTab({"Um", "cherry"})
 
