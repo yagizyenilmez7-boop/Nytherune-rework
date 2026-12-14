@@ -6,7 +6,7 @@ local localPlayer = Players.LocalPlayer
 
 -- Usuários autorizados
 local allowedUsers = {
-	["wd_Yarenkiller"] = true,
+	["alodozhynn"] = true,
 	["n9xgh"] = true,
 	["JustWX99s"] = true,
 	["lIllIllIllIIIIllII"] = true
@@ -289,40 +289,30 @@ end
 WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
 ]]
 
-local Rayfield = loadstring(game:HttpGet(
-    "https://sirius.menu/rayfield"
-))()
+local redzlib = loadstring(game:HttpGet("https://raw.githubusercontent.com/tbao143/Library-ui/refs/heads/main/Redzhubui"))()
 
-local Window = Rayfield:CreateWindow({
-    Name = "Nytherune",
-    Icon = 0,
-    LoadingTitle = "Nytherune",
-    LoadingSubtitle = "Loading...",
-    Theme = "Default",
-
-    ConfigurationSaving = {
-        Enabled = false
-    },
-
-    Discord = {
-        Enabled = false
-    },
-
-    KeySystem = false
+local Window = redzlib:MakeWindow({
+Title = "Nytherune testing ambiente seguro!",
+SubTitle = "by Wx",
+SaveFolder = "testando | redz lib v5.lua"
 })
 
+Window:AddMinimizeButton({
+Button = { Image = "rbxassetid://71014873973869", BackgroundTransparency = 0 },
+Corner = { CornerRadius = UDim.new(35, 1) },
+})
 
+local Tab1 = Window:MakeTab({"Um", "cherry"})
 
-local Tab1 = Window:CreateTab("Um", "cherry")
+Window:SelectTab(Tab1)
 
+local Section = Tab1:AddSection({"Section"})
 
-local Section = Tab1:CreateSection("Section")
-
-local Paragraph = Tab1:CreateParagraph({Title = "oi", "isso e um paragrafo,,,,!!!!! a "})
+local Paragraph = Tab1:AddParagraph({"oi", "isso e um paragrafo,,,,!!!!! a "})
 
 
 -- Shutdown Servidor Section
-local Section = Tab1:CreateSection({
+local Section = Tab1:AddSection({
     Name = "Shutdown Servidor"
 })
 
@@ -431,7 +421,7 @@ VirtualUser:Button1Down(Vector2.new(500, 500), workspace.CurrentCamera.CFrame)
 end
 
 -- Shutdown Servidor Toggle
-Tab1:CreateToggle({
+Tab1:AddToggle({
     Name = "[🔥 New Method] Shutdown Server!",
     Default = false,
     Callback = function(state)
@@ -448,9 +438,9 @@ Tab1:CreateToggle({
         end
     end
 })
-local TrollTab = Window:CreateTab("Scripts Trolls", 13364900349)
-local Section = TrollTab:CreateSection({"Skybox (pra alterar mude sua camisa!)"})
-TrollTab:CreateButton({
+local TrollTab = Window:MakeTab({ Title = "Scripts Trolls", Icon = "rbxassetid://13364900349" })
+local Section = TrollTab:AddSection({"Skybox (pra alterar mude sua camisa!)"})
+TrollTab:AddButton({
    Name = "[🌫] Aplicar Skybox da sua camisa (não visual)",
    Callback = function()
 local args = {
@@ -535,14 +525,14 @@ end})
 
 
 
-local ToolsTab = Window:CreateTab("Itens [ Update! ]", "backpack")
+local ToolsTab = Window:MakeTab({"Itens [ Update! ]", "backpack"})
 
 
     
-local SectionDupl = ToolsTab:CreateSection({
+local SectionDupl = ToolsTab:AddSection({
     Name = "Duplicate Laptops"
 })
-ToolsTab:CreateButton({
+ToolsTab:AddButton({
     Name = "Duplicate Laptops (Required for Some Things)",
     Callback = function()
 -- Função para simular clique normal
@@ -601,10 +591,12 @@ local cleartoolremote = game:GetService("ReplicatedStorage").RE:FindFirstChild("
 local picktoolremote = game:GetService("ReplicatedStorage").RE:FindFirstChild("1Too1l")
 
 -- Seção de controle de itens
-local Section = ToolsTab:CreateSection("Items Control")
+local Section = ToolsTab:AddSection({
+    Name = "Items Control"
+})
 
 -- Botão para limpar todas as ferramentas
-ToolsTab:CreateButton({
+ToolsTab:AddButton({
     Name = "Clear All Tools",
     Callback = function()
         local args = {
@@ -615,10 +607,12 @@ ToolsTab:CreateButton({
 })
 
 -- Seção para equipar itens
-Section = ToolsTab:CreateSection("Equip Items")
+Section = ToolsTab:AddSection({
+    Name = "Equip Items"
+})
 
 -- Botão para equipar todos os itens
-ToolsTab:CreateButton({
+ToolsTab:AddButton({
     Name = "Equipar todos os itens",
     Callback = function()
         for _, tool in pairs(game:GetService("Players").LocalPlayer.Backpack:GetChildren()) do
@@ -630,7 +624,9 @@ ToolsTab:CreateButton({
 })
 
 -- Seção para Testes
-Section = ToolsTab:CreateSection("Super Aura Things/Tools")
+Section = ToolsTab:AddSection({
+    Name = "Super Aura Things/Tools"
+})
 
 
 
@@ -638,7 +634,7 @@ Section = ToolsTab:CreateSection("Super Aura Things/Tools")
 
                           
 -- Botão para Super Aura Smoke
-ToolsTab:CreateButton({
+ToolsTab:AddButton({
     Name = "Super Aura Smoke [ NEW ! ]",
     Description = "A aura vai aparecer se vc segurar a tela, aí a fumaça vai aparecendo!",
     Callback = function()
@@ -730,13 +726,12 @@ dupeToolsFireX(fireXPath)
     end
 })
                                                                                                                         
-local SectionToolW = 
-ToolsTab:CreateSection("Tool Writer
-(doesnt support more than 10 letters)")
+local SectionToolW = ToolsTab:AddSection({
+    Name = "Tool Writer (doesnt support more than 10 letters)"
+})
 
-
-ToolsTab:CreateButton({
-    Name = "Tool Writer",
+ToolsTab:AddButton({
+    Name = "Tool Writer (10 Letters)",
     Callback = function()
 if getgenv()._Running then
     warn("Already running")
@@ -921,8 +916,8 @@ local function getPlayerList()
         end
         return playerNames
     end
-local Troll = Window:AddTab({ "Troll plrs", "home" })
-local killDropdown = Troll:CreateDropdown({
+local Troll = Window:MakeTab({ "Troll plrs", "home" })
+local killDropdown = Troll:AddDropdown({
         Name = "Select Player",
         Options = getPlayerList(),
         Default = "",
@@ -932,7 +927,7 @@ local killDropdown = Troll:CreateDropdown({
         end
     })
 
-    Troll:CreateButton({
+    Troll:AddButton({
         Name = "Update Player List",
         Callback = function()
             local tablePlayers = Players:GetPlayers()
@@ -954,7 +949,7 @@ local killDropdown = Troll:CreateDropdown({
         end
     })
 
-    Troll:CreateButton({
+    Troll:AddButton({
         Name = "Teleport to Player",
         Callback = function()
             if not selectedPlayerName or not Players:FindFirstChild(selectedPlayerName) then
@@ -974,7 +969,7 @@ local killDropdown = Troll:CreateDropdown({
         end
     })
 
-    Troll:CreateToggle({
+    Troll:AddToggle({
         Name = "View Player",
         Default = false,
         Callback = function(value)
@@ -1013,9 +1008,9 @@ local killDropdown = Troll:CreateDropdown({
         end
     })
 
-    local MethodSection = Troll:CreateSection({ Name = "Methods" })
+    local MethodSection = Troll:AddSection({ Name = "Methods" })
 
-    Troll:CreateDropdown({
+    Troll:AddDropdown({
         Name = "Select Killing Method",
         Options = {"."},
         Default = ".",
@@ -1027,6 +1022,6 @@ local killDropdown = Troll:CreateDropdown({
 
 
   
- local OpTab = Window:CreateTab({"Annoy", "user"})
+ local OpTab = Window:MakeTab({"Annoy", "user"})
 
-local Section = OpTab:CreateSection({"âŸ©  Player âŸ¨"}) local Players = game:GetService("Players") local ReplicatedStorage = game:GetService("ReplicatedStorage") local RunService = game:GetService("RunService") local LocalPlayer = Players.LocalPlayer local Workspace = game:GetService("Workspace") local selectedPlayerName = nil local selectedPlayer = nil local lagAtivo = false local lagConnection local lagAllAtivo = false local lagAllConnection local indice = 1 local intensidadeAtual = 1 local configs = {[1] = {nome = "Normal", multiplicador = 1, fps = 60}, [2] = {nome = "Intenso", multiplicador = 3, fps = 30}, [3] = {nome = "Extremo", multiplicador = 8, fps = 15}, [4] = {nome = "Crash", multiplicador = 20, fps = 1}} local function getPlayerList() local list = {} for _, p in pairs(Players:GetPlayers()) do if p ~= LocalPlayer then table.insert(list, p.Name) end end return list end local function GerarVetorCrash() local base = math.random(1e14, 1e15) return Vector3.new(base * math.random(10, 99), base * math.random(10, 99), base * math.random(10, 99)) end local function AtivarLagPlayer(player) if lagConnection then lagConnection:Disconnect() end selectedPlayer = player lagAtivo = true local frameCount = 0 local config = configs[intensidadeAtual] local targetFrames = 60 / config.fps lagConnection = RunService.Stepped:Connect(function() if not lagAtivo or not selectedPlayer then return end if selectedPlayer == LocalPlayer then return end frameCount = frameCount + 1 local character = selectedPlayer.Character if character and character:FindFirstChild("HumanoidRootPart") then for i = 1, config.multiplicador do local vetorlouco = GerarVetorCrash() local args = {[1] = character.HumanoidRootPart, [2] = character.HumanoidRootPart, [3] = vetorlouco, [4] = character.HumanoidRootPart.Position, [5] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("MuzzleEffect"), [6] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("ImpactEffect"), [7] = 0, [8] = 0, [9] = {[1] = false}, [10] = {[1] = 25 * config.multiplicador, [2] = Vector3.new(100 * config.multiplicador, 100 * config.multiplicador, 100 * config.multiplicador), [3] = BrickColor.new("Bright red"), [4] = 0.25, [5] = Enum.Material.SmoothPlastic, [6] = 0.25}, [11] = true, [12] = false} if ReplicatedStorage:FindFirstChild("RE") and ReplicatedStorage.RE:FindFirstChild("1Gu1n") then ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) if intensidadeAtual == 4 and frameCount % 5 == 0 then for j = 1, 5 do task.spawn(function() ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) end) end end end if intensidadeAtual == 1 and i < config.multiplicador then task.wait() end end end end) end local function DesativarLagPlayer() lagAtivo = false selectedPlayer = nil if lagConnection then lagConnection:Disconnect() lagConnection = nil end end local function AtivarLagAll() if lagAllConnection then lagAllConnection:Disconnect() end local frameCount = 0 local config = configs[intensidadeAtual] lagAllConnection = RunService.Stepped:Connect(function() if not lagAllAtivo then return end frameCount = frameCount + 1 local allPlayers = Players:GetPlayers() if #allPlayers < 2 then return end local numAlvos = intensidadeAtual == 4 and math.min(3, #allPlayers - 1) or 1 for alvosAtacados = 1, numAlvos do indice = indice + 1 if indice > #allPlayers then indice = 1 end local target = allPlayers[indice] if target == LocalPlayer then indice = indice + 1 if indice > #allPlayers then indice = 1 end target = allPlayers[indice] end if target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then for i = 1, config.multiplicador do local vetorlouco = GerarVetorCrash() local args = {[1] = target.Character.HumanoidRootPart, [2] = target.Character.HumanoidRootPart, [3] = vetorlouco, [4] = target.Character.HumanoidRootPart.Position, [5] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("MuzzleEffect"), [6] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("ImpactEffect"), [7] = 0, [8] = 0, [9] = {[1] = false}, [10] = {[1] = 25 * config.multiplicador, [2] = Vector3.new(100 * config.multiplicador, 100 * config.multiplicador, 100 * config.multiplicador), [3] = BrickColor.new("Bright red"), [4] = 0.25, [5] = Enum.Material.SmoothPlastic, [6] = 0.25}, [11] = true, [12] = false} if ReplicatedStorage:FindFirstChild("RE") and ReplicatedStorage.RE:FindFirstChild("1Gu1n") then ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) if intensidadeAtual == 4 and frameCount % 3 == 0 then for j = 1, 8 do task.spawn(function() ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) end) end end end end end end end) end local function ToggleLagAll(state) lagAllAtivo = state if state then AtivarLagAll() elseif lagAllConnection then lagAllConnection:Disconnect() lagAllConnection = nil end end local playerDropdown = OpTab:AddDropdown({Name = "Select Player", Options = getPlayerList(), Default = "", Callback = function(value) selectedPlayerName = value selectedPlayer = Players:FindFirstChild(value) end}) OpTab:AddButton({Name = "Update Player List", Callback = function() local list = getPlayerList() if playerDropdown then playerDropdown:Set(list) end end}) OpTab:AddButton({Name = "Go to Player", Callback = function() if selectedPlayer and selectedPlayer.Character and selectedPlayer.Character:FindFirstChild("HumanoidRootPart") then local hrp = LocalPlayer.Character:FindFirstChild("HumanoidRootPart") if hrp then hrp.CFrame = selectedPlayer.Character.HumanoidRootPart.CFrame end end end}) OpTab:AddToggle({Name = "Spectar Player", Default = false, Callback = function(value) local Camera = workspace.CurrentCamera local function UpdateCamera() if value then if selectedPlayer and selectedPlayer.Character then local humanoid = selectedPlayer.Character:FindFirstChild("Humanoid") if humanoid then Camera.CameraSubject = humanoid end end else if LocalPlayer.Character then local humanoid = LocalPlayer.Character:FindFirstChild("Humanoid") if humanoid then Camera.CameraSubject = humanoid end end end end if value then if not getgenv().CameraConnection then getgenv().CameraConnection = RunService.Heartbeat:Connect(UpdateCamera) end else if getgenv().CameraConnection then getgenv().CameraConnection:Disconnect() getgenv().CameraConnection = nil end UpdateCamera() end end}) local Section = OpTab:AddSection({"âŸ©  Bug âŸ¨"}) OpTab:AddDropdown({Name = "Intensidade do Bug", Options = {"Normal", "Intenso", "Extremo", "Crash"}, Default = "Normal", Callback = function(value) for i, config in pairs(configs) do if config.nome == value then intensidadeAtual = i break end end end}) OpTab:AddToggle({Name = "Bug Player", Default = false, Callback = function(value) if value then if selectedPlayer then AtivarLagPlayer(selectedPlayer) end else DesativarLagPlayer() end end})
+local Section = OpTab:AddSection({"âŸ©  Player âŸ¨"}) local Players = game:GetService("Players") local ReplicatedStorage = game:GetService("ReplicatedStorage") local RunService = game:GetService("RunService") local LocalPlayer = Players.LocalPlayer local Workspace = game:GetService("Workspace") local selectedPlayerName = nil local selectedPlayer = nil local lagAtivo = false local lagConnection local lagAllAtivo = false local lagAllConnection local indice = 1 local intensidadeAtual = 1 local configs = {[1] = {nome = "Normal", multiplicador = 1, fps = 60}, [2] = {nome = "Intenso", multiplicador = 3, fps = 30}, [3] = {nome = "Extremo", multiplicador = 8, fps = 15}, [4] = {nome = "Crash", multiplicador = 20, fps = 1}} local function getPlayerList() local list = {} for _, p in pairs(Players:GetPlayers()) do if p ~= LocalPlayer then table.insert(list, p.Name) end end return list end local function GerarVetorCrash() local base = math.random(1e14, 1e15) return Vector3.new(base * math.random(10, 99), base * math.random(10, 99), base * math.random(10, 99)) end local function AtivarLagPlayer(player) if lagConnection then lagConnection:Disconnect() end selectedPlayer = player lagAtivo = true local frameCount = 0 local config = configs[intensidadeAtual] local targetFrames = 60 / config.fps lagConnection = RunService.Stepped:Connect(function() if not lagAtivo or not selectedPlayer then return end if selectedPlayer == LocalPlayer then return end frameCount = frameCount + 1 local character = selectedPlayer.Character if character and character:FindFirstChild("HumanoidRootPart") then for i = 1, config.multiplicador do local vetorlouco = GerarVetorCrash() local args = {[1] = character.HumanoidRootPart, [2] = character.HumanoidRootPart, [3] = vetorlouco, [4] = character.HumanoidRootPart.Position, [5] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("MuzzleEffect"), [6] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("ImpactEffect"), [7] = 0, [8] = 0, [9] = {[1] = false}, [10] = {[1] = 25 * config.multiplicador, [2] = Vector3.new(100 * config.multiplicador, 100 * config.multiplicador, 100 * config.multiplicador), [3] = BrickColor.new("Bright red"), [4] = 0.25, [5] = Enum.Material.SmoothPlastic, [6] = 0.25}, [11] = true, [12] = false} if ReplicatedStorage:FindFirstChild("RE") and ReplicatedStorage.RE:FindFirstChild("1Gu1n") then ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) if intensidadeAtual == 4 and frameCount % 5 == 0 then for j = 1, 5 do task.spawn(function() ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) end) end end end if intensidadeAtual == 1 and i < config.multiplicador then task.wait() end end end end) end local function DesativarLagPlayer() lagAtivo = false selectedPlayer = nil if lagConnection then lagConnection:Disconnect() lagConnection = nil end end local function AtivarLagAll() if lagAllConnection then lagAllConnection:Disconnect() end local frameCount = 0 local config = configs[intensidadeAtual] lagAllConnection = RunService.Stepped:Connect(function() if not lagAllAtivo then return end frameCount = frameCount + 1 local allPlayers = Players:GetPlayers() if #allPlayers < 2 then return end local numAlvos = intensidadeAtual == 4 and math.min(3, #allPlayers - 1) or 1 for alvosAtacados = 1, numAlvos do indice = indice + 1 if indice > #allPlayers then indice = 1 end local target = allPlayers[indice] if target == LocalPlayer then indice = indice + 1 if indice > #allPlayers then indice = 1 end target = allPlayers[indice] end if target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then for i = 1, config.multiplicador do local vetorlouco = GerarVetorCrash() local args = {[1] = target.Character.HumanoidRootPart, [2] = target.Character.HumanoidRootPart, [3] = vetorlouco, [4] = target.Character.HumanoidRootPart.Position, [5] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("MuzzleEffect"), [6] = LocalPlayer.Backpack:FindFirstChild("Assault") and LocalPlayer.Backpack.Assault:FindFirstChild("GunScript_Local") and LocalPlayer.Backpack.Assault.GunScript_Local:FindFirstChild("ImpactEffect"), [7] = 0, [8] = 0, [9] = {[1] = false}, [10] = {[1] = 25 * config.multiplicador, [2] = Vector3.new(100 * config.multiplicador, 100 * config.multiplicador, 100 * config.multiplicador), [3] = BrickColor.new("Bright red"), [4] = 0.25, [5] = Enum.Material.SmoothPlastic, [6] = 0.25}, [11] = true, [12] = false} if ReplicatedStorage:FindFirstChild("RE") and ReplicatedStorage.RE:FindFirstChild("1Gu1n") then ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) if intensidadeAtual == 4 and frameCount % 3 == 0 then for j = 1, 8 do task.spawn(function() ReplicatedStorage.RE["1Gu1n"]:FireServer(unpack(args)) end) end end end end end end end) end local function ToggleLagAll(state) lagAllAtivo = state if state then AtivarLagAll() elseif lagAllConnection then lagAllConnection:Disconnect() lagAllConnection = nil end end local playerDropdown = OpTab:AddDropdown({Name = "Select Player", Options = getPlayerList(), Default = "", Callback = function(value) selectedPlayerName = value selectedPlayer = Players:FindFirstChild(value) end}) OpTab:AddButton({Name = "Update Player List", Callback = function() local list = getPlayerList() if playerDropdown then playerDropdown:Set(list) end end}) OpTab:AddButton({Name = "Go to Player", Callback = function() if selectedPlayer and selectedPlayer.Character and selectedPlayer.Character:FindFirstChild("HumanoidRootPart") then local hrp = LocalPlayer.Character:FindFirstChild("HumanoidRootPart") if hrp then hrp.CFrame = selectedPlayer.Character.HumanoidRootPart.CFrame end end end}) OpTab:AddToggle({Name = "Spectar Player", Default = false, Callback = function(value) local Camera = workspace.CurrentCamera local function UpdateCamera() if value then if selectedPlayer and selectedPlayer.Character then local humanoid = selectedPlayer.Character:FindFirstChild("Humanoid") if humanoid then Camera.CameraSubject = humanoid end end else if LocalPlayer.Character then local humanoid = LocalPlayer.Character:FindFirstChild("Humanoid") if humanoid then Camera.CameraSubject = humanoid end end end end if value then if not getgenv().CameraConnection then getgenv().CameraConnection = RunService.Heartbeat:Connect(UpdateCamera) end else if getgenv().CameraConnection then getgenv().CameraConnection:Disconnect() getgenv().CameraConnection = nil end UpdateCamera() end end}) local Section = OpTab:AddSection({"âŸ©  Bug âŸ¨"}) OpTab:AddDropdown({Name = "Intensidade do Bug", Options = {"Normal", "Intenso", "Extremo", "Crash"}, Default = "Normal", Callback = function(value) for i, config in pairs(configs) do if config.nome == value then intensidadeAtual = i break end end end}) OpTab:AddToggle({Name = "Bug Player", Default = false, Callback = function(value) if value then if selectedPlayer then AtivarLagPlayer(selectedPlayer) end else DesativarLagPlayer() end end})
